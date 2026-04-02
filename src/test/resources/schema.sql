@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS itk_books (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(512) NOT NULL,
+    author VARCHAR(512) NOT NULL,
+    publication_year INT NOT NULL
+);

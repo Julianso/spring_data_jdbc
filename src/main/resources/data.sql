@@ -11,3 +11,30 @@ INSERT INTO itk_books (title, author, publication_year) VALUES
 ('title 3', 'author 3', 2023),
 ('title 4', 'author 4', 2024),
 ('title 5', 'author 5', 2025);
+
+
+
+CREATE TABLE IF NOT EXISTS itk_departments (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(512) UNIQUE NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS itk_employees (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    first_name VARCHAR(512) NOT NULL,
+    last_name VARCHAR(512) NOT NULL,
+    position VARCHAR(512) NOT NULL,
+    salary DOUBLE NOT NULL,
+    department_id BIGINT,
+    FOREIGN KEY (department_id) REFERENCES itk_departments(id)
+);
+
+INSERT INTO itk_departments (id, name)
+VALUES (1, 'radiotherapy department'),
+       (2, 'abdominal department'),
+       (3, 'chemotherapy department');
+
+INSERT INTO itk_employees (id, first_name, last_name, position, salary, department_id)
+VALUES (1, 'Diana', 'Stevenson', 'head nurse', 100000.0, 1),
+       (2, 'John', 'Johnson', 'manager', 50000.0, 2),
+       (3, 'Hanna', 'Cortney', 'doctor', 50000.0, 3);

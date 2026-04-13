@@ -38,3 +38,17 @@ INSERT INTO itk_employees (id, first_name, last_name, position, salary, departme
 VALUES (1, 'Diana', 'Stevenson', 'head nurse', 100000.0, 1),
        (2, 'John', 'Johnson', 'manager', 50000.0, 2),
        (3, 'Hanna', 'Cortney', 'doctor', 50000.0, 3);
+
+CREATE TABLE IF NOT EXISTS itk_users (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    first_name VARCHAR(512) NOT NULL,
+    last_name VARCHAR(512) NOT NULL,
+    email VARCHAR(512) NOT NULL,
+    password VARCHAR(512) NOT NULL,
+    role VARCHAR(512) NOT NULL,
+    account_non_locked INT NOT NULL,
+    failed_attempt INT NOT NULL
+);
+
+INSERT INTO itk_users (first_name, last_name, email, password, role, account_non_locked, failed_attempt)
+VALUES ('first', 'last', 'test@test.test', '123', 'ROLE_ADMIN', 1, 0);

@@ -23,10 +23,6 @@ import static org.springframework.security.config.http.SessionCreationPolicy.STA
 @EnableMethodSecurity
 public class SecurityConfig {
 
-    private final JwtAuthenticationFilter jwtAuthFilter;
-
-    private final AuthenticationProvider authenticationProvider;
-
     private final CustomAccessDeniedHandler accessDeniedHandler;
 
 
@@ -34,20 +30,24 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
         http.csrf(AbstractHttpConfigurer::disable);
-        http.requiresChannel(channel ->
-                channel.anyRequest().requiresSecure()
-        );
-        http.authorizeHttpRequests(auth -> {
-                    auth.requestMatchers("/api/v1/auth/**")
-                            .permitAll();
-                    auth.anyRequest().authenticated();
-                })
-                .exceptionHandling(e -> {
-                    e.accessDeniedHandler(accessDeniedHandler);
-                    e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED));
-                })
-                .sessionManagement(session -> session.sessionCreationPolicy(STATELESS))
-                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+        http.authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/", "/login").permitAll()
+                        .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
+                        .anyRequest().authenticated()
+                )
+                .exceptionHandling(exceptionHandling -> exceptionHandling
+                        .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)) // Обработка ошибок аутентификации
+                )
+                .oauth2Login(oauth -> oauth
+                        .loginPage("/login")
+                        .defaultSuccessUrl("/home", true)
+                )
+                .logout(l -> l
+                        .logoutSuccessUrl("/logged_out").permitAll()
+                        .logoutUrl("/logout") // URL для выхода
+                        .invalidateHttpSession(true)
+                        .deleteCookies("JSESSIONID")
+                );
 
         return http.build();
     }

@@ -2,10 +2,12 @@ package org.itk.spring_jdbc.service;
 
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
+import org.itk.spring_jdbc.entity.Role;
 import org.itk.spring_jdbc.entity.User;
 import org.itk.spring_jdbc.exception.departments.EmployeeNotFoundException;
 import org.itk.spring_jdbc.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Service;
 
 @AllArgsConstructor
@@ -17,6 +19,14 @@ public class UserService {
     private final UserRepository userRepository;
 
     public static final int MAX_FAILED_ATTEMPTS = 5;
+
+    public User createUser(OAuth2User oAuth2User) {
+        User user = new User();
+        user.setName(oAuth2User.getAttribute("name"));
+        user.setEmail(oAuth2User.getAttribute("email"));
+        user.setRole(Role.ROLE_USER);
+        return user;
+    }
 
     public User findByEmail(String email) {
         return userRepository.findByEmail(email).orElseThrow((EmployeeNotFoundException::new));

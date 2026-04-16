@@ -13,19 +13,19 @@ import org.springframework.web.bind.annotation.RestController;
 public class RoleAccessCheckController {
 
     @GetMapping("/admin")
-    @PreAuthorize("hasRole('ROLE_SUPER_ADMIN')")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
     public ResponseEntity<String> checkAccessForAdmin() {
         return new ResponseEntity<>("Access granted for admin resource", HttpStatus.OK);
     }
 
     @GetMapping("/user")
-    @PreAuthorize("hasRole('ROLE_USER')")
+    @PreAuthorize("hasRole('USER')")
     public ResponseEntity<String> checkAccessForUser() {
         return new ResponseEntity<>("Access granted for user resource", HttpStatus.OK);
     }
 
     @GetMapping("/moderator")
-    @PreAuthorize("hasRole('ROLE_MODERATOR')")
+    @PreAuthorize("hasRole('MODERATOR')")
     public ResponseEntity<String> checkAccessForModerator() {
         return new ResponseEntity<>("Access granted for moderator resource", HttpStatus.OK);
     }

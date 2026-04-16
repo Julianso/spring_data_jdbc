@@ -41,8 +41,7 @@ VALUES (1, 'Diana', 'Stevenson', 'head nurse', 100000.0, 1),
 
 CREATE TABLE IF NOT EXISTS itk_users (
     id BIGINT PRIMARY KEY AUTO_INCREMENT,
-    first_name VARCHAR(512) NOT NULL,
-    last_name VARCHAR(512) NOT NULL,
+    name VARCHAR(512) NOT NULL,
     email VARCHAR(512) NOT NULL,
     password VARCHAR(512) NOT NULL,
     role VARCHAR(512) NOT NULL,
@@ -50,5 +49,5 @@ CREATE TABLE IF NOT EXISTS itk_users (
     failed_attempt INT NOT NULL
 );
 
-INSERT INTO itk_users (first_name, last_name, email, password, role, account_non_locked, failed_attempt)
-VALUES ('first', 'last', 'test@test.test', '123', 'ROLE_ADMIN', 1, 0);
+INSERT INTO itk_users (name, email, password, role, account_non_locked, failed_attempt)
+VALUES ('admin', 'test@test.test', '123', 'ROLE_ADMIN', 1, 0);

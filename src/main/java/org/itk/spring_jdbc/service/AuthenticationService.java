@@ -37,8 +37,7 @@ public class AuthenticationService {
     public AuthenticationResponse register(RegisterRequest registerRequest) {
 
         User user = User.builder()
-                       .firstName(registerRequest.getFirstName())
-                       .lastName(registerRequest.getLastName())
+                       .name(registerRequest.getFirstName())
                        .email(registerRequest.getEmail())
                        .password(passwordEncoder.encode(registerRequest.getPassword()))
                        .role(Role.ROLE_USER)

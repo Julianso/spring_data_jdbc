@@ -7,25 +7,41 @@ import org.itk.spring_jdbc.entity.User;
 import org.itk.spring_jdbc.exception.departments.EmployeeNotFoundException;
 import org.itk.spring_jdbc.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.oauth2.client.userinfo.DefaultOAuth2UserService;
+import org.springframework.security.oauth2.client.userinfo.OAuth2UserRequest;
+import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Service;
 
 @AllArgsConstructor
 @Service
 @Transactional
-public class UserService {
+public class UserService extends DefaultOAuth2UserService {
 
     @Autowired
     private final UserRepository userRepository;
 
     public static final int MAX_FAILED_ATTEMPTS = 5;
 
-    public User createUser(OAuth2User oAuth2User) {
-        User user = new User();
-        user.setName(oAuth2User.getAttribute("name"));
-        user.setEmail(oAuth2User.getAttribute("email"));
-        user.setRole(Role.ROLE_USER);
-        return user;
+    @Override
+    public OAuth2User loadUser(OAuth2UserRequest userRequest) throws OAuth2AuthenticationException {
+        OAuth2User oAuth2User = super.loadUser(userRequest);
+
+        String email = oAuth2User.getAttribute("email");
+        String name = oAuth2User.getAttribute("name");
+
+        userRepository.findByEmail(email).orElseGet(() -> {
+            User newUser = new User();
+
+            newUser.setName(name);
+            newUser.setEmail(email);
+            newUser.setRole(Role.ROLE_USER);
+            newUser.setAccountNonLocked(true);
+
+            return userRepository.save(newUser);
+        });
+
+        return oAuth2User;
     }
 
     public User findByEmail(String email) {
